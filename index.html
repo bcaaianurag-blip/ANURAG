@@ -60,7 +60,14 @@ Student Productivity Planner Web Application
 <button class="btn btn-light btn-sm ms-3" onclick="toggleDark()">Dark Mode</button>
 </header>
 
-<div class="container mt-5">
+<div class="container mt-4 text-center">
+
+<button class="btn btn-success m-2" onclick="saveTasks()">Save Tasks</button>
+<button class="btn btn-info m-2" onclick="loadTasks()">Load Tasks</button>
+
+</div>
+
+<div class="container mt-4">
 
 <div class="row g-4">
 
@@ -121,15 +128,11 @@ Student Planner Web Application
 
 <script>
 
-let totalTasks = 0
-let completedTasks = 0
+let totalTasks=0
+let completedTasks=0
 
 function toggleDark(){
 document.body.classList.toggle("dark")
-}
-
-function saveData(){
-localStorage.setItem("planner",document.body.innerHTML)
 }
 
 function addTask(inputId,listId){
@@ -156,7 +159,6 @@ completedTasks--
 }
 
 updateProgress()
-saveData()
 
 }
 
@@ -171,7 +173,6 @@ del.onclick=function(){
 li.remove()
 totalTasks--
 updateProgress()
-saveData()
 }
 
 li.appendChild(checkbox)
@@ -185,7 +186,6 @@ totalTasks++
 input.value=""
 
 updateProgress()
-saveData()
 
 }
 
@@ -201,6 +201,39 @@ document.getElementById("progressText").innerText=
 "Completed "+completedTasks+" of "+totalTasks+" tasks"
 
 document.getElementById("progressBar").style.width=percent+"%"
+
+}
+
+function saveTasks(){
+
+let data={
+daily:document.getElementById("dailyList").innerHTML,
+monthly:document.getElementById("monthlyList").innerHTML,
+yearly:document.getElementById("yearlyList").innerHTML
+}
+
+localStorage.setItem("plannerData",JSON.stringify(data))
+
+alert("Tasks Saved Successfully")
+
+}
+
+function loadTasks(){
+
+let data=localStorage.getItem("plannerData")
+
+if(!data){
+alert("No saved tasks found")
+return
+}
+
+data=JSON.parse(data)
+
+document.getElementById("dailyList").innerHTML=data.daily
+document.getElementById("monthlyList").innerHTML=data.monthly
+document.getElementById("yearlyList").innerHTML=data.yearly
+
+alert("Tasks Loaded")
 
 }
 
